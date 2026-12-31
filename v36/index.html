@@ -1,20 +1,14 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>正在打开 V3.8 试用版</title>
-<style>body{font:16px/1.7 system-ui;color:#133e38;background:#eff5f2;text-align:center;padding:18vh 5%}a{color:#07594d}</style>
-</head>
-<body><p>正在打开 V3.8 试用版…</p><a id="entry" href="../v38/">继续打开</a>
-<noscript>请使用支持 JavaScript 的浏览器打开完整邀请链接。</noscript>
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'">
+<title>艺风学员服务系统</title></head><body>
 <script>
-const target=new URL('../v38/',location.href)
-target.hash=location.hash
-if(/^#[a-f0-9]{64}\/?$/.test(target.hash))target.hash=target.hash.slice(0,65)+'/work/edu/home'
-document.getElementById('entry').href=target.href
+const parts=location.hash.slice(1).split('/')
+if(/^[a-f0-9]{64}$/.test(parts[0]))parts.shift()
+const route=['work','demo','role','review','board','modules'].includes(parts[0])?parts.join('/'):''
+const target=new URL('../?open',location.href)
+if(route && route!=='work/edu/home')target.hash=route
 location.replace(target.href)
-</script></body></html>
+</script><noscript><a href="../">进入教务工作台</a></noscript>
+</body></html>
